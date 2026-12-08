@@ -1,0 +1,12 @@
+[solintel] CoinGecko plan: public (no key)
+[PLAN] intent=briefing target=7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr steps: resolve_token -> market_snapshot -> volume_trend -> trending_check -> token_liquidity -> score_and_brief
+[TOOL] resolve_token('7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr')
+[OBSERVE] resolved -> symbol=? coin_id=None mint=7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr
+[TOOL] address_token_info(7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr)  [GeckoTerminal token]
+[OBSERVE] POPCAT (POPCAT) price=$0.0241 mcap=$23.65M
+[TOOL] token_liquidity(mint=7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr)  [GeckoTerminal token pools]
+== ONCHAIN BRIEFING: POPCAT (POPCAT) ==
+Price $0.0241 | mcap $23.65M | FDV $23.65M | 24h volume $144.7K | total pool reserve $4.10M
+Top pool POPCAT / SOL: 24h -1.31%, vol $104.1K, reserve $1.97M, txns 1338
+[VERDICT] Long-tail token with no CoinGecko listing - trade with extreme care; verify the mint address and liquidity before any action.
+Not financial advice. Data by GeckoTerminal (CoinGecko onchain data).

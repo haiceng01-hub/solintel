@@ -1,0 +1,43 @@
+[solintel] CoinGecko plan: public (no key)
+[PLAN] intent=pools_new target=- steps: pool_scan(kind=new) -> flag_anomalies -> summarize
+[TOOL] pool_scan(kind=new)  [GeckoTerminal /networks/solana/new_pools]
+[OBSERVE] 20 pools returned, 18 with anomaly flags
+== NEW SOLANA POOLS (GeckoTerminal) ==
+   1. ALM / SOL                    price $0.0000491 | 24h +48.84% | vol $0.0491 | liquidity $0.0661 | txns 8
+      created 2026-12-08T06:28:30Z
+      ! thin liquidity (<$25k) - high slippage risk
+      ! buy pressure >2:1
+   2. ALM / SOL                    price $0.0000544 | 24h +23.98% | vol $2.8K | liquidity $11.8K | txns 135
+      created 2026-12-08T06:28:30Z
+      ! thin liquidity (<$25k) - high slippage risk
+      ! buy pressure >2:1
+   3. ALM / SOL                    price $0.000000000150 | 24h +0.00% | vol $0.0299 | liquidity $0.00 | txns 1
+      created 2026-12-08T06:28:30Z
+   4. 佩佩 / SOL                     price $0.00000204 | 24h +3.82% | vol $461.12 | liquidity $1.5K | txns 22
+      created 2026-12-08T06:28:29Z
+      ! thin liquidity (<$25k) - high slippage risk
+      ! buy pressure >2:1
+   5. YELLOW / SOL                 price $0.000000000728 | 24h +197.01% | vol $73.48 | liquidity $0.343 | txns 17
+      created 2026-12-08T06:28:28Z
+      ! volume is >3x pool liquidity (churn / possible wash)
+      ! thin liquidity (<$25k) - high slippage risk
+      ! buy pressure >2:1
+   6. HDG / SOL                    price $0.00000615 | 24h +265.73% | vol $191.94 | liquidity $4.3K | txns 21
+      created 2026-12-08T06:28:24Z
+      ! thin liquidity (<$25k) - high slippage risk
+      ! buy pressure >2:1
+   7. YELLOW / SOL                 price $0.0000226 | 24h +0.00% | vol $557.94 | liquidity $0.00 | txns 1
+      created 2026-12-08T06:28:24Z
+   8. Aircoin / SOL                price $0.00000171 | 24h +2.57% | vol $299.69 | liquidity $1.4K | txns 7
+      created 2026-12-08T06:28:21Z
+      ! thin liquidity (<$25k) - high slippage risk
+      ! buy pressure >2:1
+   9. GETPAID / SOL                price $0.0000000686 | 24h -8.94% | vol $11.39 | liquidity $1.2K | txns 3
+      created 2026-12-08T06:28:19Z
+      ! thin liquidity (<$25k) - high slippage risk
+  10. YELLOW / SOL                 price $0.000000000346 | 24h +0.00% | vol $72.54 | liquidity $0.493 | txns 12
+      created 2026-12-08T06:28:18Z
+      ! volume is >3x pool liquidity (churn / possible wash)
+      ! thin liquidity (<$25k) - high slippage risk
+      ! buy pressure >2:1
+Data by GeckoTerminal (CoinGecko onchain data).

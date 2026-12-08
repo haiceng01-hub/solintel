@@ -1,0 +1,8 @@
+[solintel] CoinGecko plan: public (no key)
+[PLAN] intent=price target=SOL steps: resolve_token -> market_snapshot -> summarize
+[TOOL] resolve_token('SOL')
+[OBSERVE] resolved -> symbol=SOL coin_id=solana mint=So11111111111111111111111111111111111111112
+[TOOL] market_snapshot(coin_id=solana)  [GET /coins/markets]
+[OBSERVE] price=$59.960000 24h=-3.13% mcap=$35.58B
+Solana (SOL): $59.960000 | 24h -3.13% | 7d -18.47% | mcap $35.58B | 24h vol $3.88B
+Data by CoinGecko API.

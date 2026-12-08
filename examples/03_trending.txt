@@ -1,0 +1,29 @@
+[solintel] CoinGecko plan: public (no key)
+[PLAN] intent=trending target=- steps: trending_scan -> summarize
+[TOOL] trending_scan()  [GET /search/trending + /coins/markets?category=solana-ecosystem]
+[OBSERVE] 10 trending coins, 5 solana gainers, 5 losers
+== TRENDING ON COINGECKO (search) ==
+  #1  ZETA       ZetaChain                mcap rank 184 | 24h +104.90%
+  #2  STRK       Starknet                 mcap rank 98 | 24h +0.67%
+  #3  BTC        Bitcoin                  mcap rank 1 | 24h -1.31%
+  #4  QTC        Quantus                  mcap rank 875 | 24h -8.93%
+  #5  ZEC        Zcash                    mcap rank 11 | 24h -1.42%
+  #6  PENGU      Pudgy Penguins           mcap rank 139 | 24h -5.18%
+  #7  ETH        Ethereum                 mcap rank 2 | 24h -2.83%
+  #8  ALGO       Algorand                 mcap rank 64 | 24h -10.83%
+  #9  PEARL      Pearl                    mcap rank 87 | 24h +1.25%
+  #10 NEAR       NEAR Protocol            mcap rank 22 | 24h +4.70%
+
+== SOLANA ECOSYSTEM: TOP 24H GAINERS ==
+  BC                $0.0292 | 24h +12.91% | vol $159.8K
+  GRASS              $0.281 | 24h +9.71% | vol $16.12M
+  FLUID           $1.073000 | 24h +4.28% | vol $1.66M
+  STRK              $0.0620 | 24h +3.43% | vol $560.70M
+  USELESS           $0.0818 | 24h +3.21% | vol $8.29M
+== SOLANA ECOSYSTEM: TOP 24H LOSERS ==
+  BP                 $0.628 | 24h -7.11% | vol $3.49M
+  CARDS              $0.127 | 24h -6.67% | vol $3.13M
+  BAT               $0.0602 | 24h -6.05% | vol $11.12M
+  OZA               $0.0920 | 24h -5.06% | vol $1.6K
+  PENGU            $0.00340 | 24h -4.81% | vol $47.08M
+Data by CoinGecko API.
