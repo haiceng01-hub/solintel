@@ -73,6 +73,47 @@ as a walkthrough.
 
 Keys are read from the environment only — never commit one. See `env.example`.
 
+## How CoinGecko API is used
+
+CoinGecko API data is the core of every answer solintel gives — no number in a
+briefing comes from anywhere else. The agent plans which calls it needs,
+executes them one by one, and prints the full reasoning chain (PLAN / TOOL /
+OBSERVE) so every score is traceable to an observed value:
+
+- `GET /search` — resolves a ticker, name or mint address to a CoinGecko coin id.
+- `GET /coins/markets` — price, market cap, 24h volume and 1h / 24h / 7d
+  changes for one token, plus Solana-ecosystem top gainers and losers.
+- `GET /coins/{id}/market_chart` (days=2, hourly) — 48h volume series; the
+  volume-momentum ratio (last-12h average volume vs the prior 12h) and 12h
+  price drift feed the momentum score directly.
+- `GET /search/trending` — trending-search presence is one scored signal.
+- GeckoTerminal public API (`/networks/solana/trending_pools`,
+  `/networks/solana/new_pools`, per-token pools) — Solana pool liquidity,
+  volume and buy/sell pressure; these are CoinGecko's onchain data network,
+  and CoinGecko's native `/onchain` endpoints are the planned one-for-one
+  replacement when a Pro/Analyst key is in use (see Roadmap).
+
+Key handling: `COINGECKO_API_KEY` (Analyst/Pro) switches the base URL to
+`pro-api.coingecko.com` with the `x-cg-pro-api-key` header; without a key the
+client uses the keyless public tier with disk caching, ≥4s throttling between
+live calls and exponential backoff on 429s. Keys are read from the environment
+only and never committed. Data by CoinGecko API / GeckoTerminal.
+
+## How Solana is used
+
+Everything solintel analyses lives on Solana:
+
+- Every query is scoped to Solana: token resolution accepts raw Solana mint
+  addresses, market snapshots are filtered to the Solana ecosystem, and pool
+  scans call GeckoTerminal's Solana network endpoints
+  (`/networks/solana/trending_pools`, `/networks/solana/new_pools`).
+- The momentum briefing is built for Solana's long tail: it scores long-tail
+  tokens that have no CoinGecko listing from onchain data alone (mint-address
+  briefing), and flags Solana-specific risks — thin pool liquidity (<$25k),
+  volume ≫ liquidity, and buy/sell pressure skew.
+- The static demo runs the same briefing logic in the browser against
+  CoinGecko's public API for Solana tokens.
+
 ## Quick start
 
 ```bash
@@ -131,16 +172,42 @@ More captured runs live in [`examples/`](examples/): price snapshot
 (`04_new_pools.txt`), and a mint-address onchain briefing
 (`05_address_popcat.txt`).
 
+## Screenshots
+
+Captured 2026-12-09, public tier (no API key), real runs — no mocked data.
+
+**Momentum briefing — BONK** (`python agent.py "is BONK pumping or dumping today?"`):
+the full PLAN / TOOL / OBSERVE reasoning chain and the scored verdict.
+
+![BONK momentum briefing](docs/screenshots/01_bonk_briefing.png)
+
+**New-pool anomaly scan** (`python agent.py "any new pools?"`): 20 new Solana
+pools, 17 with anomaly flags (thin liquidity, buy pressure >2:1).
+
+![New Solana pools scan](docs/screenshots/02_new_pools.png)
+
+**Live demo in the browser** (https://haiceng01-hub.github.io/solintel/demo/):
+clicked SOL, live briefing rendered from the public CoinGecko API.
+
+![Live demo — SOL briefing](docs/screenshots/03_live_demo.png)
+
+**Trending scan** (`python agent.py "what is trending?"`): CoinGecko trending
+search plus Solana-ecosystem top gainers and losers.
+
+![Trending scan](docs/screenshots/04_trending.png)
+
 ## Live demo
 
 `demo/index.html` is a zero-build static page that reproduces a momentum
 briefing in the browser using the public CoinGecko API (handy for judges who
-won't run Python). To publish it on GitHub Pages:
+won't run Python). It is live at
+https://haiceng01-hub.github.io/solintel/ — the repo-root `index.html`
+redirects to `/demo/`. To publish it on GitHub Pages:
 
 1. Push this repo to GitHub.
 2. Repo **Settings → Pages → Build and deployment → Deploy from a branch**,
-   pick your branch and the `/demo` folder (or copy `demo/index.html` to the
-   repo root / `docs/` if your Pages setup prefers it).
+   pick your branch and the root folder (GitHub's branch source only offers
+   root or `/docs`; the root `index.html` redirect handles the rest).
 3. Open the generated `*.github.io` URL, click a token, get a live briefing.
 
 > Note: the demo uses the keyless public tier from the visitor's browser, so
